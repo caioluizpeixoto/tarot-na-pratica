@@ -2,7 +2,9 @@
 const button = document.querySelector("#buy");
 
 button.addEventListener("click", () => {
-  if (window.fbq) fbq("track", "InitiateCheckout", { content_name: "Tarot na Prática", value: 27.90, currency: "BRL" });
+  // O script do FluxoTracker dispara o InitiateCheckout (com event_id, deduplicado com a API de Conversões).
+  // Só se ele não carregou, o Pixel dispara daqui.
+  if (!window.__fluxoTracker && window.fbq) fbq("track", "InitiateCheckout", { content_name: "Tarot na Prática", value: 27.90, currency: "BRL" });
 });
 
 
